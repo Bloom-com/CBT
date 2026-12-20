@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COS201 CBT Practice Exam</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  :root{--violet:#7c3aed;--blue:#2563eb;--cyan:#06b6d4;--green:#22c55e;--red:#ef4444;--card:rgba(255,255,255,.08);--line:rgba(255,255,255,.16);--muted:rgba(255,255,255,.72)}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;min-height:100dvh;color:#fff;background:radial-gradient(650px 420px at 12% 0%,rgba(124,58,237,.55),transparent 60%),radial-gradient(650px 420px at 90% 100%,rgba(6,182,212,.42),transparent 60%),linear-gradient(160deg,#0b0620,#12082e 55%,#03131f);background-attachment:fixed}
+  .wrap{width:100%;max-width:780px;margin:0 auto;padding:20px 16px 42px}
+  .hidden{display:none!important}
+  .hero{padding:30px 24px;border:1px solid var(--line);border-radius:30px;background:var(--card);box-shadow:0 24px 60px rgba(0,0,0,.42);margin-top:18px}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:rgba(103,232,249,.14);border:1px solid rgba(103,232,249,.35);color:#a5f3fc;font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+  h1{font-size:clamp(2.4rem,9vw,4.2rem);line-height:.98;letter-spacing:-.04em;margin:18px 0 10px}
+  h1 span{background:linear-gradient(90deg,#c4b5fd,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{font-size:1.08rem;color:var(--muted);line-height:1.55}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:24px 0}
+  .stat{padding:16px 10px;text-align:center;border-radius:20px;background:rgba(0,0,0,.24);border:1px solid var(--line)}
+  .stat strong{display:block;font-size:1.45rem}
+  .stat span{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:700}
+  label{display:block;font-weight:800;margin:18px 0 8px}
+  input[type=text]{width:100%;padding:16px;border-radius:16px;border:1px solid var(--line);background:rgba(0,0,0,.28);color:#fff;font-size:1rem;outline:none}
+  input[type=text]:focus{border-color:#67e8f9;box-shadow:0 0 0 3px rgba(103,232,249,.18)}
+  .btn{border:0;cursor:pointer;border-radius:17px;padding:16px 20px;font-size:1rem;font-weight:850;color:#fff;background:linear-gradient(90deg,var(--violet),var(--blue),var(--cyan));box-shadow:0 14px 30px rgba(37,99,235,.32);display:inline-flex;align-items:center;justify-content:center;gap:9px}
+  .btn:active{transform:scale(.98)}
+  .btn:disabled{opacity:.42;cursor:not-allowed;transform:none}
+  .btn.secondary{background:rgba(255,255,255,.1);border:1px solid var(--line);box-shadow:none}
+  .btn.green{background:linear-gradient(90deg,#16a34a,#22c55e)}
+  .btn.full{width:100%;margin-top:14px}
+  .note{margin-top:16px;color:var(--muted);line-height:1.55;font-size:.94rem}
+  .topbar{position:sticky;top:10px;z-index:20;padding:14px 16px;border:1px solid var(--line);border-radius:22px;background:rgba(13,8,36,.88);backdrop-filter:blur(14px);box-shadow:0 16px 38px rgba(0,0,0,.35)}
+  .toprow{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:850}
+  .timer{display:inline-flex;align-items:center;gap:7px;color:#a5f3fc;font-variant-numeric:tabular-nums}
+  .progress{height:9px;border-radius:999px;background:rgba(255,255,255,.13);overflow:hidden;margin-top:12px}
+  .progress div{height:100%;width:0;background:linear-gradient(90deg,var(--violet),var(--cyan));border-radius:999px;transition:width .25s}
+  .answered{margin-top:9px;color:var(--muted);font-size:.9rem;font-weight:700}
+  .qcard{margin-top:16px;padding:26px 22px;border:1px solid var(--line);border-radius:28px;background:var(--card);box-shadow:0 22px 52px rgba(0,0,0,.36)}
+  .section{color:#a5f3fc;font-size:.8rem;font-weight:850;letter-spacing:.055em;text-transform:uppercase;line-height:1.45}
+  .qtext{font-size:1.28rem;line-height:1.5;font-weight:800;margin:13px 0 18px}
+  pre{white-space:pre-wrap;word-break:break-word;background:#070313;border:1px solid rgba(103,232,249,.25);border-radius:17px;padding:17px;margin:-4px 0 20px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:1rem;line-height:1.65;color:#dbeafe;overflow-x:auto}
+  .options{display:grid;gap:12px}
+  .option{width:100%;text-align:left;display:flex;gap:13px;align-items:flex-start;padding:16px;border-radius:18px;border:1px solid var(--line);background:rgba(0,0,0,.22);color:#fff;cursor:pointer;font-size:1rem;line-height:1.45}
+  .option .letter{flex:0 0 34px;width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:rgba(255,255,255,.11);font-weight:900}
+  .option.selected{border-color:#67e8f9;background:rgba(6,182,212,.18);box-shadow:0 0 0 2px rgba(103,232,249,.16)}
+  .option.selected .letter{background:linear-gradient(135deg,var(--violet),var(--cyan))}
+  .nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+  .palette{margin-top:16px;padding:18px;border:1px solid var(--line);border-radius:24px;background:rgba(0,0,0,.24)}
+  .palette h2{font-size:1rem;margin-bottom:13px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:8px}
+  .grid button{height:44px;border-radius:13px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:#fff;font-weight:850;cursor:pointer}
+  .grid button.done{background:rgba(34,197,94,.28);border-color:rgba(134,239,172,.55)}
+  .grid button.current{outline:3px solid #67e8f9;outline-offset:1px}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:13px;color:var(--muted);font-size:.85rem;font-weight:700}
+  .modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:18px;background:rgba(0,0,0,.68)}
+  .modalbox{width:100%;max-width:460px;padding:26px;border-radius:27px;background:#171033;border:1px solid var(--line);box-shadow:0 28px 70px rgba(0,0,0,.55)}
+  .modalbox h2{font-size:1.55rem;margin-bottom:11px}
+  .modalbox p{color:var(--muted);line-height:1.6}
+  .scorewrap{text-align:center}
+  .scorecircle{--p:0;width:178px;height:178px;margin:24px auto 14px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--cyan) calc(var(--p)*1%),rgba(255,255,255,.12) 0);position:relative}
+  .scorecircle:before{content:"";position:absolute;inset:13px;border-radius:50%;background:#171033}
+  .scorecircle div{position:relative;text-align:center}
+  .scorecircle strong{display:block;font-size:2.5rem;line-height:1}
+  .scorecircle span{color:var(--muted);font-weight:800}
+  .resultstats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
+  .filters{display:flex;gap:10px;margin:22px 0 14px}
+  .filters .btn{flex:1;padding:13px}
+  .reviewitem{padding:19px;margin-bottom:12px;border-radius:21px;border:1px solid var(--line);background:rgba(255,255,255,.06);line-height:1.55}
+  .reviewitem.correct{border-color:rgba(134,239,172,.45)}
+  .reviewitem.wrong{border-color:rgba(252,165,165,.5)}
+  .reviewitem h3{font-size:1rem;line-height:1.5;margin-bottom:9px}
+  .reviewitem pre{margin:10px 0}
+  .tag{display:inline-block;padding:4px 9px;border-radius:999px;font-size:.76rem;font-weight:900;letter-spacing:.04em;text-transform:uppercase;margin-bottom:9px}
+  .tag.ok{background:rgba(34,197,94,.2);color:#86efac}
+  .tag.bad{background:rgba(239,68,68,.2);color:#fca5a5}
+  .ansline{color:var(--muted)}
+  .ansline strong{color:#fff}
+  svg{width:20px;height:20px;flex:0 0 auto}
+  @media(max-width:520px){.stats,.resultstats{gap:7px}.stat strong{font-size:1.15rem}.qcard{padding:22px 17px}.hero{padding:26px 19px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section id="startScreen" class="hero">
+    <div class="eyebrow">COS201 CBT Practice</div>
+    <h1>Computer<br>Programming <span>1</span></h1>
+    <p class="sub">Python multiple-choice practice exam. Choose the best answer for each question.</p>
+    <div class="stats">
+      <div class="stat"><strong>70</strong><span>Questions</span></div>
+      <div class="stat"><strong>70</strong><span>Total marks</span></div>
+      <div class="stat"><strong>A-D</strong><span>Options</span></div>
+    </div>
+    <label for="candidateName">Candidate name</label>
+    <input id="candidateName" type="text" placeholder="Enter your name" autocomplete="name">
+    <button id="resumeBtn" class="btn green full hidden" type="button">Resume saved attempt</button>
+    <button id="startBtn" class="btn full" type="button">Start exam</button>
+    <p class="note">This file works offline. Your answers are saved on this device while you practise, so you can resume if the browser closes. You will see your score and review all answers after you submit.</p>
+  </section>
+
+  <section id="examScreen" class="hidden">
+    <div class="topbar">
+      <div class="toprow">
+        <span id="qCounter">Question 1 of 70</span>
+        <span class="timer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span id="timer">00:00</span></span>
+      </div>
+      <div class="progress"><div id="progressBar"></div></div>
+      <div class="answered" id="answeredText">0 of 70 answered</div>
+    </div>
+
+    <article class="qcard">
+      <div class="section" id="sectionText"></div>
+      <div class="qtext" id="questionText"></div>
+      <pre id="codeBlock" class="hidden"></pre>
+      <div class="options" id="options"></div>
+    </article>
+
+    <div class="nav">
+      <button id="prevBtn" class="btn secondary" type="button">Previous</button>
+      <button id="nextBtn" class="btn" type="button">Next</button>
+      <button id="paletteBtn" class="btn secondary" type="button">Question map</button>
+      <button id="submitBtn" class="btn green" type="button">Submit exam</button>
+    </div>
+
+    <section id="palette" class="palette hidden">
+      <h2>Jump to question</h2>
+      <div class="grid" id="paletteGrid"></div>
+      <div class="legend"><span>Green: answered</span><span>Outline: current question</span></div>
+    </section>
+  </section>
+
+  <section id="resultScreen" class="hidden">
+    <div class="hero scorewrap">
+      <div class="eyebrow">Practice Result</div>
+      <h1 style="font-size:2.5rem">Well done, <span id="resultName">Candidate</span></h1>
+      <div class="scorecircle" id="scoreCircle"><div><strong id="scoreText">0/70</strong><span id="percentText">0%</span></div></div>
+      <p class="sub" id="remarkText"></p>
+      <div class="resultstats">
+        <div class="stat"><strong id="correctCount">0</strong><span>Correct</span></div>
+        <div class="stat"><strong id="wrongCount">0</strong><span>Wrong</span></div>
+        <div class="stat"><strong id="blankCount">0</strong><span>Unanswered</span></div>
+      </div>
+      <p class="note" id="timeText"></p>
+      <button id="retakeBtn" class="btn full" type="button">Retake exam</button>
+    </div>
+
+    <div class="filters">
+      <button id="showAllBtn" class="btn" type="button">Review all</button>
+      <button id="showWrongBtn" class="btn secondary" type="button">Wrong only</button>
+    </div>
+    <div id="reviewList"></div>
+  </section>
+</main>
+
+<div id="submitModal" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="modalbox">
+    <h2>Submit exam?</h2>
+    <p id="submitSummary"></p>
+    <button id="confirmSubmitBtn" class="btn green full" type="button">Yes, submit</button>
+    <button id="cancelSubmitBtn" class="btn secondary full" type="button">Continue answering</button>
+  </div>
+</div>
+
+<script>
+var QUESTIONS = [{"n": 1, "section": "Section A — Introduction to Python", "q": "Who developed the Python programming language?", "code": "", "options": ["James Gosling", "Guido van Rossum", "Dennis Ritchie", "Charles Babbage"], "answer": 1}, {"n": 2, "section": "Section A — Introduction to Python", "q": "In which year was Python first released?", "code": "", "options": ["1985", "1990", "1991", "2000"], "answer": 2}, {"n": 3, "section": "Section A — Introduction to Python", "q": "Which of the following is a feature of Python?", "code": "", "options": ["It is difficult to read", "It requires complex syntax", "It has simple and readable syntax", "It cannot support object-oriented programming"], "answer": 2}, {"n": 4, "section": "Section A — Introduction to Python", "q": "Which function is used to display output in Python?", "code": "", "options": ["input()", "print()", "display()", "show()"], "answer": 1}, {"n": 5, "section": "Section A — Introduction to Python", "q": "Which symbol is used to write a single-line comment in Python?", "code": "", "options": ["//", "/*", "#", "\u003c!--"], "answer": 2}, {"n": 6, "section": "Section A — Introduction to Python", "q": "Python is classified as which type of programming language?", "code": "", "options": ["High-level language", "Machine language", "Assembly language", "Low-level language"], "answer": 0}, {"n": 7, "section": "Section A — Introduction to Python", "q": "Which of the following is used to receive input from a user?", "code": "", "options": ["print()", "input()", "type()", "return()"], "answer": 1}, {"n": 8, "section": "Section A — Introduction to Python", "q": "Python uses ______ to define blocks of code.", "code": "", "options": ["Brackets", "Semicolons", "Indentation", "Commas"], "answer": 2}, {"n": 9, "section": "Section B — Python Variables", "q": "What is a variable in Python?", "code": "", "options": ["A programming error", "A named storage location for data", "A Python operator", "A type of loop"], "answer": 1}, {"n": 10, "section": "Section B — Python Variables", "q": "Which symbol is used to assign a value to a variable?", "code": "", "options": ["==", "+", "=", "!="], "answer": 2}, {"n": 11, "section": "Section B — Python Variables", "q": "Which of the following is a valid Python variable name?", "code": "", "options": ["2name", "my-name", "my_name", "my name"], "answer": 2}, {"n": 12, "section": "Section B — Python Variables", "q": "Python variable names are ______.", "code": "", "options": ["Not case-sensitive", "Case-sensitive", "Always uppercase", "Always lowercase"], "answer": 1}, {"n": 13, "section": "Section B — Python Variables", "q": "What is the output of the following code?", "code": "x = 10\nprint(x)", "options": ["x", "0", "10", "Error"], "answer": 2}, {"n": 14, "section": "Section B — Python Variables", "q": "Which naming convention uses lowercase letters separated by underscores?", "code": "", "options": ["Pascal Case", "Camel Case", "Snake Case", "Upper Case"], "answer": 2}, {"n": 15, "section": "Section B — Python Variables", "q": "What is the output of this code?", "code": "x = 5\ny = 3\nprint(x + y)", "options": ["2", "8", "15", "53"], "answer": 1}, {"n": 16, "section": "Section B — Python Variables", "q": "Which keyword allows a variable inside a function to refer to a global variable?", "code": "", "options": ["local", "global", "public", "static"], "answer": 1}, {"n": 17, "section": "Section C — Python Data Types", "q": "Which function is used to identify the data type of a variable?", "code": "", "options": ["data()", "type()", "typeof()", "identify()"], "answer": 1}, {"n": 18, "section": "Section C — Python Data Types", "q": "Which of the following is a string data type?", "code": "", "options": ["25", "3.5", "\"Hello\"", "True"], "answer": 2}, {"n": 19, "section": "Section C — Python Data Types", "q": "Which data type represents whole numbers?", "code": "", "options": ["float", "str", "int", "bool"], "answer": 2}, {"n": 20, "section": "Section C — Python Data Types", "q": "Which data type represents decimal numbers?", "code": "", "options": ["int", "float", "str", "list"], "answer": 1}, {"n": 21, "section": "Section C — Python Data Types", "q": "Which data type represents True or False?", "code": "", "options": ["bool", "int", "float", "dict"], "answer": 0}, {"n": 22, "section": "Section C — Python Data Types", "q": "What is the data type of the value [1, 2, 3]?", "code": "", "options": ["Tuple", "Set", "List", "Dictionary"], "answer": 2}, {"n": 23, "section": "Section C — Python Data Types", "q": "Which of the following represents a tuple?", "code": "", "options": ["[1, 2, 3]", "{1, 2, 3}", "(1, 2, 3)", "{\"a\": 1}"], "answer": 2}, {"n": 24, "section": "Section C — Python Data Types", "q": "Which data type stores information in key-value pairs?", "code": "", "options": ["List", "Dictionary", "Tuple", "Set"], "answer": 1}, {"n": 25, "section": "Section C — Python Data Types", "q": "What is the data type of None in Python?", "code": "", "options": ["NoneType", "int", "str", "bool"], "answer": 0}, {"n": 26, "section": "Section D — Python Lists", "q": "Which brackets are used to create a list in Python?", "code": "", "options": ["{}", "()", "[]", "\u003c\u003e"], "answer": 2}, {"n": 27, "section": "Section D — Python Lists", "q": "Which of the following is a valid Python list?", "code": "", "options": ["(1, 2, 3)", "[1, 2, 3]", "{\"a\": 1}", "\"1, 2, 3\""], "answer": 1}, {"n": 28, "section": "Section D — Python Lists", "q": "A Python list is ______.", "code": "", "options": ["Unchangeable", "Changeable", "Always empty", "Unable to contain duplicates"], "answer": 1}, {"n": 29, "section": "Section D — Python Lists", "q": "What is the index of the first item in a Python list?", "code": "", "options": ["1", "-1", "0", "2"], "answer": 2}, {"n": 30, "section": "Section D — Python Lists", "q": "What is the output of the following code?", "code": "fruits = [\"apple\", \"banana\", \"orange\"]\nprint(fruits[0])", "options": ["banana", "orange", "apple", "Error"], "answer": 2}, {"n": 31, "section": "Section D — Python Lists", "q": "Which index refers to the last item in a list?", "code": "", "options": ["0", "1", "-1", "-2"], "answer": 2}, {"n": 32, "section": "Section D — Python Lists", "q": "Which method adds an item to the end of a list?", "code": "", "options": ["insert()", "append()", "remove()", "pop()"], "answer": 1}, {"n": 33, "section": "Section D — Python Lists", "q": "Which method adds an item at a specified position in a list?", "code": "", "options": ["append()", "insert()", "clear()", "sort()"], "answer": 1}, {"n": 34, "section": "Section D — Python Lists", "q": "Which method removes a specified item from a list?", "code": "", "options": ["remove()", "append()", "insert()", "extend()"], "answer": 0}, {"n": 35, "section": "Section D — Python Lists", "q": "What does the len() function do?", "code": "", "options": ["Deletes a list", "Counts the number of items", "Sorts a list", "Adds an item"], "answer": 1}, {"n": 36, "section": "Section D — Python Lists", "q": "What is the output of this code?", "code": "numbers = [10, 20, 30]\nnumbers.append(40)\nprint(numbers)", "options": ["[10, 20, 30]", "[40, 10, 20, 30]", "[10, 20, 30, 40]", "[10, 20, 40]"], "answer": 2}, {"n": 37, "section": "Section D — Python Lists", "q": "Which keyword checks whether an item exists in a list?", "code": "", "options": ["is", "in", "for", "not"], "answer": 1}, {"n": 38, "section": "Section D — Python Lists", "q": "Which statement deletes an entire list?", "code": "", "options": ["remove list", "delete()", "del list_name", "clear list"], "answer": 2}, {"n": 39, "section": "Section E — Python Tuples", "q": "Which brackets are commonly used to create a tuple?", "code": "", "options": ["[]", "{}", "()", "\u003c\u003e"], "answer": 2}, {"n": 40, "section": "Section E — Python Tuples", "q": "A tuple is ______ in Python.", "code": "", "options": ["Changeable", "Unchangeable", "Always empty", "Always numeric"], "answer": 1}, {"n": 41, "section": "Section E — Python Tuples", "q": "Which of the following creates a tuple?", "code": "", "options": ["x = [1, 2, 3]", "x = (1, 2, 3)", "x = {\"a\": 1}", "x = {1, 2, 3}"], "answer": 1}, {"n": 42, "section": "Section E — Python Tuples", "q": "Can a tuple contain duplicate values?", "code": "", "options": ["Yes", "No", "Only strings", "Only integers"], "answer": 0}, {"n": 43, "section": "Section E — Python Tuples", "q": "How do you access the first item in a tuple called mytuple?", "code": "", "options": ["mytuple[1]", "mytuple[0]", "mytuple(0)", "mytuple.first()"], "answer": 1}, {"n": 44, "section": "Section E — Python Tuples", "q": "Which of the following statements is correct?", "code": "", "options": ["Lists and tuples are both unchangeable", "Lists are changeable, while tuples are unchangeable", "Tuples are changeable, while lists are unchangeable", "Lists cannot contain duplicate values"], "answer": 1}, {"n": 45, "section": "Section E — Python Tuples", "q": "What happens if you try to change an item in a tuple?", "code": "", "options": ["The item changes automatically", "Python creates a new tuple", "Python raises an error", "The tuple becomes a list"], "answer": 2}, {"n": 46, "section": "Section F — Python Sets", "q": "Which brackets are used to create a set?", "code": "", "options": ["[]", "()", "{}", "\u003c\u003e"], "answer": 2}, {"n": 47, "section": "Section F — Python Sets", "q": "Which of the following best describes a set?", "code": "", "options": ["An ordered collection that allows duplicates", "An unordered collection that does not allow duplicates", "A collection of key-value pairs", "A collection that cannot contain strings"], "answer": 1}, {"n": 48, "section": "Section F — Python Sets", "q": "Can a set contain duplicate values?", "code": "", "options": ["Yes", "No", "Only integers", "Only strings"], "answer": 1}, {"n": 49, "section": "Section F — Python Sets", "q": "Which method adds an item to a set?", "code": "", "options": ["append()", "insert()", "add()", "push()"], "answer": 2}, {"n": 50, "section": "Section F — Python Sets", "q": "Which method removes an item from a set and raises an error if the item is absent?", "code": "", "options": ["discard()", "remove()", "clear()", "append()"], "answer": 1}, {"n": 51, "section": "Section F — Python Sets", "q": "Which method removes an item from a set without raising an error if the item is absent?", "code": "", "options": ["discard()", "remove()", "popitem()", "insert()"], "answer": 0}, {"n": 52, "section": "Section F — Python Sets", "q": "What happens when duplicate values are added to a set?", "code": "", "options": ["They are multiplied", "They are stored twice", "Only one copy is retained", "Python raises an error"], "answer": 2}, {"n": 53, "section": "Section F — Python Sets", "q": "What is the output of this code?", "code": "myset = {1, 2, 2, 3}\nprint(len(myset))", "options": ["4", "3", "2", "1"], "answer": 1}, {"n": 54, "section": "Section G — Python Dictionaries", "q": "A dictionary stores data in which format?", "code": "", "options": ["Rows and columns", "Key-value pairs", "Numbers only", "Individual characters"], "answer": 1}, {"n": 55, "section": "Section G — Python Dictionaries", "q": "Which brackets are used to create a dictionary?", "code": "", "options": ["[]", "()", "{}", "\u003c\u003e"], "answer": 2}, {"n": 56, "section": "Section G — Python Dictionaries", "q": "Which of the following is a valid dictionary?", "code": "", "options": ["[\"name\", \"John\"]", "(\"name\", \"John\")", "{\"name\": \"John\"}", "{\"name\", \"John\"}"], "answer": 2}, {"n": 57, "section": "Section G — Python Dictionaries", "q": "What must dictionary keys be?", "code": "", "options": ["Unique", "Repeated", "Always integers", "Always strings"], "answer": 0}, {"n": 58, "section": "Section G — Python Dictionaries", "q": "What happens when two identical keys are assigned different values in a dictionary?", "code": "", "options": ["Both values are stored", "The first value is retained", "The later value replaces the earlier value", "Python deletes the dictionary"], "answer": 2}, {"n": 59, "section": "Section G — Python Dictionaries", "q": "Which method accesses a dictionary value using its key?", "code": "", "options": ["get()", "append()", "insert()", "add()"], "answer": 0}, {"n": 60, "section": "Section G — Python Dictionaries", "q": "Which method returns all the keys in a dictionary?", "code": "", "options": ["values()", "keys()", "items()", "get()"], "answer": 1}, {"n": 61, "section": "Section G — Python Dictionaries", "q": "Which method returns all the values in a dictionary?", "code": "", "options": ["keys()", "items()", "values()", "pop()"], "answer": 2}, {"n": 62, "section": "Section G — Python Dictionaries", "q": "Which method returns the key-value pairs in a dictionary?", "code": "", "options": ["items()", "keys()", "values()", "clear()"], "answer": 0}, {"n": 63, "section": "Section G — Python Dictionaries", "q": "Which method removes a specified key and its value from a dictionary?", "code": "", "options": ["append()", "pop()", "add()", "insert()"], "answer": 1}, {"n": 64, "section": "Section G — Python Dictionaries", "q": "Which keyword can delete an item from a dictionary using its key?", "code": "", "options": ["remove", "delete", "del", "erase"], "answer": 2}, {"n": 65, "section": "Section G — Python Dictionaries", "q": "What does the clear() method do to a dictionary?", "code": "", "options": ["Sorts the dictionary", "Removes all items", "Copies the dictionary", "Adds new keys"], "answer": 1}, {"n": 66, "section": "Section H — Python Code Interpretation", "q": "What is the output of the following code?", "code": "x = 5\ny = 2\nprint(x * y)", "options": ["7", "10", "3", "52"], "answer": 1}, {"n": 67, "section": "Section H — Python Code Interpretation", "q": "What is the output of this code?", "code": "name = \"Python\"\nprint(len(name))", "options": ["5", "6", "7", "8"], "answer": 1}, {"n": 68, "section": "Section H — Python Code Interpretation", "q": "What is the output of the following code?", "code": "x = 10\nif x \u003e 5:\n    print(\"Yes\")\nelse:\n    print(\"No\")", "options": ["No", "Yes", "10", "Error"], "answer": 1}, {"n": 69, "section": "Section H — Python Code Interpretation", "q": "What is the output of this code?", "code": "numbers = [1, 2, 3]\nprint(numbers[-1])", "options": ["1", "2", "3", "-1"], "answer": 2}, {"n": 70, "section": "Section H — Python Code Interpretation", "q": "What is the output of the following code?", "code": "student = {\"name\": \"John\", \"age\": 20}\nprint(student[\"age\"])", "options": ["John", "name", "20", "age"], "answer": 2}];
+var LETTERS = ["A","B","C","D"];
+var STORAGE_KEY = "cos201_cbt_progress_v1";
+var current = 0;
+var answers = new Array(QUESTIONS.length).fill(null);
+var candidateName = "Candidate";
+var startTime = null;
+var timerId = null;
+var reviewMode = "all";
+
+function $(id){ return document.getElementById(id); }
+function answeredCount(){ return answers.filter(function(a){ return a !== null; }).length; }
+function formatTime(ms){
+  var s = Math.max(0, Math.floor(ms/1000));
+  var h = Math.floor(s/3600), m = Math.floor((s%3600)/60), sec = s%60;
+  function pad(x){ return String(x).padStart(2,"0"); }
+  return h > 0 ? pad(h)+":"+pad(m)+":"+pad(sec) : pad(m)+":"+pad(sec);
+}
+function saveProgress(){
+  try{
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({name:candidateName,answers:answers,current:current,startTime:startTime}));
+  }catch(e){}
+}
+function clearProgress(){
+  try{ localStorage.removeItem(STORAGE_KEY); }catch(e){}
+}
+function loadSaved(){
+  try{
+    var raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return null;
+    var saved = JSON.parse(raw);
+    if(!saved || !Array.isArray(saved.answers) || saved.answers.length !== QUESTIONS.length) return null;
+    if(saved.answers.every(function(a){ return a === null; })) return null;
+    return saved;
+  }catch(e){ return null; }
+}
+function show(id){
+  ["startScreen","examScreen","resultScreen"].forEach(function(x){ $(x).classList.toggle("hidden", x !== id); });
+  window.scrollTo(0,0);
+}
+function startTimer(){
+  stopTimer();
+  function tick(){ $("timer").textContent = formatTime(Date.now() - startTime); }
+  tick();
+  timerId = setInterval(tick, 1000);
+}
+function stopTimer(){ if(timerId){ clearInterval(timerId); timerId = null; } }
+
+function buildPalette(){
+  var grid = $("paletteGrid");
+  grid.innerHTML = "";
+  QUESTIONS.forEach(function(q, i){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.textContent = q.n;
+    b.setAttribute("aria-label", "Go to question " + q.n);
+    b.addEventListener("click", function(){
+      current = i;
+      renderQuestion();
+      saveProgress();
+      window.scrollTo(0,0);
+    });
+    grid.appendChild(b);
+  });
+}
+function updatePalette(){
+  Array.prototype.forEach.call($("paletteGrid").children, function(b, i){
+    b.classList.toggle("done", answers[i] !== null);
+    b.classList.toggle("current", i === current);
+  });
+}
+function renderQuestion(){
+  var q = QUESTIONS[current];
+  $("qCounter").textContent = "Question " + q.n + " of " + QUESTIONS.length;
+  $("sectionText").textContent = q.section;
+  $("questionText").textContent = q.n + ". " + q.q;
+  if(q.code){
+    $("codeBlock").textContent = q.code;
+    $("codeBlock").classList.remove("hidden");
+  }else{
+    $("codeBlock").classList.add("hidden");
+  }
+  var box = $("options");
+  box.innerHTML = "";
+  q.options.forEach(function(opt, i){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "option" + (answers[current] === i ? " selected" : "");
+    var letter = document.createElement("span");
+    letter.className = "letter";
+    letter.textContent = LETTERS[i];
+    var text = document.createElement("span");
+    text.textContent = opt;
+    b.appendChild(letter);
+    b.appendChild(text);
+    b.addEventListener("click", function(){
+      answers[current] = i;
+      renderQuestion();
+      saveProgress();
+    });
+    box.appendChild(b);
+  });
+  var done = answeredCount();
+  $("answeredText").textContent = done + " of " + QUESTIONS.length + " answered";
+  $("progressBar").style.width = (done / QUESTIONS.length * 100) + "%";
+  $("prevBtn").disabled = current === 0;
+  $("nextBtn").disabled = current === QUESTIONS.length - 1;
+  $("nextBtn").textContent = current === QUESTIONS.length - 1 ? "Last question" : "Next";
+  updatePalette();
+}
+function beginExam(resume){
+  var saved = resume ? loadSaved() : null;
+  if(saved){
+    candidateName = saved.name || "Candidate";
+    answers = saved.answers.slice();
+    current = Math.min(Math.max(saved.current || 0, 0), QUESTIONS.length - 1);
+    startTime = saved.startTime || Date.now();
+    $("candidateName").value = candidateName === "Candidate" ? "" : candidateName;
+  }else{
+    candidateName = $("candidateName").value.trim() || "Candidate";
+    answers = new Array(QUESTIONS.length).fill(null);
+    current = 0;
+    startTime = Date.now();
+    clearProgress();
+  }
+  show("examScreen");
+  buildPalette();
+  renderQuestion();
+  startTimer();
+  saveProgress();
+}
+function openSubmit(){
+  var done = answeredCount();
+  var blank = QUESTIONS.length - done;
+  $("submitSummary").textContent = blank === 0
+    ? "You have answered all 70 questions. Your score and answer review will show immediately."
+    : "You have answered " + done + " of 70 questions. " + blank + " question" + (blank === 1 ? " is" : "s are") + " still unanswered and will be marked wrong if you submit now.";
+  $("submitModal").classList.remove("hidden");
+}
+function submitExam(){
+  $("submitModal").classList.add("hidden");
+  stopTimer();
+  var elapsed = Date.now() - startTime;
+  clearProgress();
+  var correct = 0, blank = 0;
+  QUESTIONS.forEach(function(q, i){
+    if(answers[i] === null) blank++;
+    else if(answers[i] === q.answer) correct++;
+  });
+  var wrong = QUESTIONS.length - correct - blank;
+  var percent = Math.round(correct / QUESTIONS.length * 100);
+  $("resultName").textContent = candidateName;
+  $("scoreText").textContent = correct + "/" + QUESTIONS.length;
+  $("percentText").textContent = percent + "%";
+  $("scoreCircle").style.setProperty("--p", percent);
+  $("correctCount").textContent = correct;
+  $("wrongCount").textContent = wrong;
+  $("blankCount").textContent = blank;
+  $("timeText").textContent = "Time used: " + formatTime(elapsed);
+  $("remarkText").textContent = percent >= 70 ? "Excellent work. Review the few you missed and you are in strong shape."
+    : percent >= 50 ? "Good attempt. Review your wrong answers carefully before you retake it."
+    : percent >= 40 ? "Fair attempt. Focus on the topics in your wrong answers, then try again."
+    : "Keep practising. Use the review below to learn each correct answer, then retake the exam.";
+  reviewMode = "all";
+  renderReview();
+  show("resultScreen");
+}
+function renderReview(){
+  $("showAllBtn").className = "btn" + (reviewMode === "all" ? "" : " secondary");
+  $("showWrongBtn").className = "btn" + (reviewMode === "wrong" ? "" : " secondary");
+  var list = $("reviewList");
+  list.innerHTML = "";
+  var shown = 0;
+  QUESTIONS.forEach(function(q, i){
+    var isCorrect = answers[i] === q.answer;
+    if(reviewMode === "wrong" && isCorrect) return;
+    shown++;
+    var item = document.createElement("article");
+    item.className = "reviewitem " + (isCorrect ? "correct" : "wrong");
+    var tag = document.createElement("span");
+    tag.className = "tag " + (isCorrect ? "ok" : "bad");
+    tag.textContent = isCorrect ? "Correct" : (answers[i] === null ? "Unanswered" : "Wrong");
+    item.appendChild(tag);
+    var h = document.createElement("h3");
+    h.textContent = q.n + ". " + q.q;
+    item.appendChild(h);
+    if(q.code){
+      var pre = document.createElement("pre");
+      pre.textContent = q.code;
+      item.appendChild(pre);
+    }
+    var your = document.createElement("p");
+    your.className = "ansline";
+    your.innerHTML = "Your answer: <strong></strong>";
+    your.querySelector("strong").textContent = answers[i] === null ? "No answer" : LETTERS[answers[i]] + ". " + q.options[answers[i]];
+    item.appendChild(your);
+    var corr = document.createElement("p");
+    corr.className = "ansline";
+    corr.innerHTML = "Correct answer: <strong></strong>";
+    corr.querySelector("strong").textContent = LETTERS[q.answer] + ". " + q.options[q.answer];
+    item.appendChild(corr);
+    list.appendChild(item);
+  });
+  if(shown === 0){
+    var p = document.createElement("p");
+    p.className = "note";
+    p.textContent = "No wrong answers. You got everything correct.";
+    list.appendChild(p);
+  }
+}
+
+$("startBtn").addEventListener("click", function(){ beginExam(false); });
+$("resumeBtn").addEventListener("click", function(){ beginExam(true); });
+$("prevBtn").addEventListener("click", function(){ if(current > 0){ current--; renderQuestion(); saveProgress(); window.scrollTo(0,0); } });
+$("nextBtn").addEventListener("click", function(){ if(current < QUESTIONS.length - 1){ current++; renderQuestion(); saveProgress(); window.scrollTo(0,0); } });
+$("paletteBtn").addEventListener("click", function(){ $("palette").classList.toggle("hidden"); });
+$("submitBtn").addEventListener("click", openSubmit);
+$("cancelSubmitBtn").addEventListener("click", function(){ $("submitModal").classList.add("hidden"); });
+$("confirmSubmitBtn").addEventListener("click", submitExam);
+$("retakeBtn").addEventListener("click", function(){
+  answers = new Array(QUESTIONS.length).fill(null);
+  current = 0;
+  clearProgress();
+  show("startScreen");
+  refreshResume();
+});
+$("showAllBtn").addEventListener("click", function(){ reviewMode = "all"; renderReview(); });
+$("showWrongBtn").addEventListener("click", function(){ reviewMode = "wrong"; renderReview(); });
+
+function refreshResume(){
+  var saved = loadSaved();
+  if(saved){
+    var done = saved.answers.filter(function(a){ return a !== null; }).length;
+    $("resumeBtn").textContent = "Resume saved attempt (" + done + " answered)";
+    $("resumeBtn").classList.remove("hidden");
+    if(saved.name && saved.name !== "Candidate") $("candidateName").value = saved.name;
+  }else{
+    $("resumeBtn").classList.add("hidden");
+  }
+}
+refreshResume();
+</script>
+</body>
+</html>
